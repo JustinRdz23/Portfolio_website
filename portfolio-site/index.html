@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Justino Rodríguez Chávez</title>
+<meta name="claude:search" content="Personal academic portfolio of a mechatronics engineering student, with robotics projects shown mostly as looping videos, internships, awards and contact details. Dark solid colours change from project to project. In the background, tiny firefly lights play Conway's Game of Life, and a click releases a new glider.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Familjen;font-weight:400;font-display:swap;src:url(fonts/familjen-grotesk-latin-400-normal.woff2)}
+@font-face{font-family:Familjen;font-weight:700;font-display:swap;src:url(fonts/familjen-grotesk-latin-700-normal.woff2)}
+:root{--night:#021422;--teal:#012d3d;--violet:#19153a;--moss:#232c04;--bark:#2b281b;--wine:#4a0305;--mist:#bed5e3;--lichen:#d8cbc7;--sage:#c0c795;--star:#ff6a5e;--ink:#f3f7f8;--line:#bed5e338}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--night)}
+body{margin:0;isolation:isolate;color-scheme:dark;background:var(--bg,var(--night));transition:background-color .9s;color:var(--ink);font:400 17px/1.55 Familjen,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,figure,figcaption{margin:0}h1,h2,h3{line-height:1.08;text-wrap:balance;letter-spacing:-.015em}h2{font-size:clamp(34px,4.6vw,54px)}h3{font-size:clamp(25px,2.7vw,34px)}h4{font-size:17px;margin:18px 0 4px;color:var(--mist)}
+i{font-style:normal;color:var(--star)}p{max-width:68ch;text-wrap:pretty}ul{padding:0;list-style:none}a{color:inherit;text-underline-offset:.24em;text-decoration-color:var(--sage)}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+.band{max-width:1280px;margin:auto;padding:clamp(64px,9vw,128px) max(5vw,16px)}
+:focus-visible{outline:2px solid var(--mist);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:#bed5e314;color:var(--ink);font:400 16px Familjen,Arial,sans-serif;text-decoration:none;cursor:pointer}.btn:hover{background:#bed5e333}
+#life{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><canvas id="life" aria-hidden="true"></canvas>
+
+<style>
+nav{position:fixed;z-index:5;inset:0 0 auto;display:flex;justify-content:flex-end;gap:clamp(4px,2vw,20px);padding:6px max(5vw,16px);background:#021422b3;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+nav a{display:flex;align-items:center;min-height:44px;padding:0 6px;text-decoration:none}nav a:first-child{margin-right:auto;font-weight:700}nav a:hover{color:var(--sage)}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding-top:clamp(110px,20vh,200px);padding-bottom:36px}
+h1{font-size:clamp(46px,9vw,118px);line-height:.98;letter-spacing:-.035em}.hero>div>p:first-child{font-size:clamp(20px,2.2vw,28px);margin-bottom:10px}
+.hint{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:26px;color:var(--lichen)}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.now a{padding:18px 20px 4px 0;text-decoration:none;display:block}.now a+a{padding-left:20px;border-left:1px solid var(--line)}
+.now span{color:var(--sage)}.now b{display:block;font-size:clamp(21px,2.3vw,30px);line-height:1.15;margin:2px 0}.now a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--star)}
+@media(max-width:700px){nav a:first-child{display:none}nav{justify-content:space-between}.hero{gap:32px;padding-top:96px}.now{grid-template-columns:minmax(0,1fr)}.now a,.now a+a{padding:12px 0;border-left:0}.now a+a{border-top:1px solid var(--line)}}
+</style>
+<!-- ===== EDIT: MENU AND FIRST SCREEN ===== -->
+<nav aria-label="Main"><a href="#top">Justino Rodríguez</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav>
+<header class="band hero" id="top" data-c="night">
+<div><p>Justino Rodríguez</p><h1>Academic Portfolio<i>*</i></h1>
+<div class="hint"><span>The fireflies play Conway’s Game of Life. Have fun!</span><button class="btn" id="pause" type="button">Pause</button></div></div>
+<div class="now">
+<a href="#aist"><span>From March 2027</span><b>AIST, Japan</b>CNRS-AIST Joint Robotics Laboratory (JRL)</a>
+<a href="#lab"><span>Now</span><b>Medical Automation and Robotic Surgery</b>Undergraduate Research Intern, Tec de Monterrey</a>
+<a href="#deere"><span>Now</span><b>John Deere</b>Product Design Intern</a></div>
+</header>
+
+<style>
+.job{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(24px,5vw,72px);padding:clamp(32px,5vw,64px) 0;border-top:1px solid var(--line);align-items:start}
+.job h3{font-size:clamp(36px,5.6vw,72px);letter-spacing:-.03em;line-height:1}.job .when{color:var(--sage);font-size:20px;margin-bottom:8px}
+.job li,.more li{position:relative;padding:0 0 9px 20px;max-width:68ch}.job li::before,.more li::before{content:"";position:absolute;left:3px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--sage)}
+.job h3.long{font-size:clamp(32px,4.2vw,54px)}.full{grid-column:1/-1}.jd{display:grid;grid-template-columns:1fr .654fr;gap:20px;align-items:start}.jd .shot[data-i=dino]{aspect-ratio:3/4}@media(max-width:760px){.jd{grid-template-columns:minmax(0,1fr)}}.job .role{font-size:21px;font-weight:700;margin-bottom:12px}
+.next{background:var(--mist);color:#021422;border:0;border-radius:18px;padding:clamp(24px,4vw,52px);margin:32px 0 clamp(20px,3vw,40px)}.next .when{color:#730101;font-weight:700}.job.next .role{color:#021422}
+.job .shot{grid-column:1/-1;aspect-ratio:2/1}
+@media(max-width:760px){.job{grid-template-columns:minmax(0,1fr)}.job .shot{aspect-ratio:3/2}}
+.shot{display:block;width:100%;padding:0;border:0;background:#0004;border-radius:10px;overflow:hidden;cursor:zoom-in;position:relative}.shot.w{background:#fff}.shot[data-i="23"]{padding:10px}.shot.w img,.shot.fit img{object-fit:contain}
+</style>
+<!-- ===== EDIT: EXPERIENCE ===== -->
+<section class="band" id="experience" data-c="teal"><h2>Experience<i>*</i></h2>
+<article class="job next" id="aist"><div><p class="when">From March 2027</p><h3>AIST, Japan</h3></div><div><p class="role">Incoming intern, CNRS-AIST Joint Robotics Laboratory (JRL)</p><p>Integration work on a humanoid robot wrist: mechanical, electronics and kinematics validation.</p></div></article>
+<article class="job" id="lab"><div><p class="when">June 2026 to now</p><h3 class="long">Medical Automation and Robotic Surgery</h3></div>
+<div><p class="role">Undergraduate Research Intern, Tecnológico de Monterrey</p><ul>
+<li>Developed a Unity surgical simulator for laparoscopic training using a God Object proxy in MuJoCo, returning real-time haptic feedback through two UR3e bilateral master arms.</li>
+<li>Designed a ROS2 teleoperation pipeline with MoveIt2 for precise UR3e joint-space trajectory control.</li></ul><p><a href="#haptics">See the project</a></p></div>
+<button class="shot" type="button" data-v="lab" aria-label="Enlarge video: Justino steering simulated surgical instruments with two robot arms"></button></article>
+<article class="job" id="deere"><div><p class="when">July 2026 to now</p><h3>John Deere</h3></div>
+<div><p class="role">Product Design Intern</p><ul><li>Applied Interface Based Design (IBD) on diesel engine components and redesigned aftertreatment canisters.</li><li>Performed FEA simulations on structural racks while applying strict GD&amp;T and DFM standards throughout development.</li></ul></div>
+<div class="full jd"><figure><div class="stage" data-s="deere"></div><figcaption>Engine teardown, and workshops on tolerancing and interaction-based design (July 2026).</figcaption></figure>
+<figure><button class="shot" type="button" data-i="dino" aria-label="Enlarge photo: person in an inflatable dinosaur costume at the office"></button><figcaption>dino at the office to distract you from the blunt censorship :P</figcaption></figure></div></article>
+<article class="job" id="fred-role"><div><p class="when">August 2024 to May 2026</p><h3 class="long">FrED Factory, MIT Collaboration</h3></div>
+<div><p class="role">Manufacturing Process Design, Monterrey</p><ul><li>Led the redesign of the ViLMA spooler for fully autonomous robotic assembly.</li><li>Built a digital twin of both assembly lines and found their critical bottleneck.</li><li>Restructured 6 serial stations into 2 parallel lines of 3.</li></ul><p><a href="#fred">See the project</a></p></div></article>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px clamp(28px,6vw,96px);align-items:center}.about p{font-size:clamp(18px,1.7vw,21px);margin-top:18px}
+.face{width:min(380px,80%);aspect-ratio:1;border-radius:50%;object-position:52% 50%;margin:auto}
+.stage{position:relative;width:100%}.stage .shot{position:absolute;width:auto}
+.ach{display:grid;gap:24px 32px;margin-top:36px}.ach.a{grid-template-columns:minmax(0,38fr) minmax(0,48fr);align-items:end}.ach.b{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:48px}
+.ach.b .shot{aspect-ratio:4/5}figcaption{margin-top:12px}figcaption b{display:block}
+.also{margin-top:44px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}.also li{border-top:1px solid var(--line);padding:14px 0}.also b{display:block}
+@media(max-width:760px){.about,.ach.a,.also{grid-template-columns:minmax(0,1fr)}.ach.b{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.face{order:-1;width:220px;margin:0}}
+</style>
+<!-- ===== EDIT: ABOUT ===== -->
+<section class="band" id="about" data-c="night"><div class="about"><div><h2>About<i>*</i></h2>
+<p>I’m a 4th year mechatronics student who seeks projects that challenge my knowledge and give me the potential to learn. Hard work and commitment are the values my work is created with. I strive to be honest about my work and capabilities, since I believe integrity and human perspective precede only good engineering.</p></div>
+<img class="face" src="img/2.webp" alt="Justino working on a laptop at a robotics event"></div></section>
+
+<!-- ===== EDIT: ACHIEVEMENTS ===== -->
+<section class="band" id="achievements" data-c="violet"><h2>Achievements<i>*</i></h2>
+<div class="ach a"><figure><div class="stage" data-s="larcwin"></div><figcaption><b>1st Place, Latin American Robotics Competition</b>Open International 2025</figcaption></figure>
+<figure><div class="stage" data-s="expo"></div><figcaption><b>1st Place, Physical Prototype Development</b>Expoingenierías Tec de Monterrey, Campus Monterrey 2025</figcaption></figure></div>
+<div class="ach b">
+<figure><button class="shot" type="button" data-i="10" aria-label="Enlarge photo: Justino on the grass with two robots"></button><figcaption><b>1st Place, IEEE LARC Open National</b>Mexico, 2025, TMR-UAM</figcaption></figure>
+<figure><button class="shot" type="button" data-i="12" data-p="66% 50%" aria-label="Enlarge photo: Cadathon participants"></button><figcaption><b>1st Place, IEEE Rastec Cadathon</b>May 2026</figcaption></figure>
+<figure><button class="shot" type="button" data-i="11" data-p="42% 50%" aria-label="Enlarge photo: scholarship ceremony"></button><figcaption><b>Academic Talent Scholarship</b>Tecnológico de Monterrey, 2023</figcaption></figure>
+<figure><button class="shot" type="button" data-i="9" data-p="62% 50%" aria-label="Enlarge photo: LIFE recognition ceremony"></button><figcaption><b>Best Performing Student in an Extracurricular Group</b>LIFE, 2023</figcaption></figure></div>
+<ul class="also"><li><b>1st Place, Expoingenierías</b>Campus San Luis Potosí, 2023</li><li><b>Outstanding Social Service</b>Winter 2024</li></ul>
+</section>
+
+<style>
+#work .band{padding-block:clamp(52px,6.5vw,88px)}.s .txt>div{display:grid;gap:14px}.p{display:grid;gap:28px clamp(24px,4vw,56px);align-items:start}.p .txt{display:grid;gap:14px}.p>.stage{width:100%}
+.role{color:var(--sage)}.r>.txt{order:0}
+@media(min-width:900px){.r{grid-template-columns:minmax(0,1fr) minmax(0,.86fr)}.l{grid-template-columns:minmax(0,.92fr) minmax(0,1fr)}.t{grid-template-columns:minmax(0,.55fr) minmax(0,1fr)}.l>.stage{order:-1}
+.h>.txt{grid-template-columns:minmax(0,.9fr) minmax(0,1fr);column-gap:56px}.h>.txt>h3{grid-row:1/4}
+.s{grid-template-columns:38.8fr 23fr 37fr;gap:24px 14px}.s>.txt{display:contents}.s h3{grid-area:1/1;padding-right:20px;font-size:clamp(28px,3.2vw,42px)}.s .stage{grid-area:1/2/2/4}.s .txt>div{grid-area:2/1/3/3;padding-right:36px;display:grid;gap:14px;align-content:start}.s>.shot{grid-area:2/3;aspect-ratio:579/501}}
+.more{border-top:1px solid var(--line)}.more summary{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer;list-style:none;font-weight:700}.more summary::-webkit-details-marker{display:none}.more summary::after{content:"+";font-size:24px;font-weight:400;color:var(--star)}.more[open] summary::after{content:"–"}
+.cmp{display:grid;gap:14px}.cmp span{display:block;margin-top:4px;padding:5px 12px;border-radius:6px;background:#bed5e326;white-space:nowrap}.cmp .new{background:var(--mist);color:#021422;font-weight:700}
+.wide{margin-top:clamp(20px,3vw,36px)}
+.cap{color:var(--lichen);margin-top:10px}
+dialog{border:0;padding:0;margin:auto;background:none;max-width:94vw;max-height:92vh;overflow:visible}dialog::backdrop{background:#010a11eb}dialog img,dialog video{width:auto;height:auto;max-width:94vw;max-height:82vh;object-fit:contain;border-radius:10px;background:#fff;margin:auto}dialog video{background:#000}dialog .btn{margin:12px auto 0;display:flex;background:#021422}
+</style>
+<!-- ===== PROJECTS: edit these in content.js ===== -->
+<main id="work"></main>
+
+<style>
+.end{min-height:70vh;display:grid;align-content:center;gap:20px}.mail{font-size:clamp(26px,5vw,60px);font-weight:700;letter-spacing:-.02em;justify-self:start}.row{display:flex;flex-wrap:wrap;gap:12px}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px}.kit b{display:block;color:var(--mist);font-size:20px}@media(max-width:760px){.kit{grid-template-columns:minmax(0,1fr)}}
+</style>
+<!-- ===== EDIT: SKILLS AND CONTACT ===== -->
+<section class="band" id="skills" data-c="teal"><h2 style="margin-bottom:28px">Skills<i>*</i></h2><div class="kit">
+<p><b>Mechanical</b>SolidWorks (CSWA/CSWP), CREO Parametrics, Onshape, AutoCAD, FEA, DFM, GD&amp;T, IBD, mechanism design, CNC, laser cutting. <a href="https://grabcad.com/justino.rodriguez.chavez-1">CAD models on GrabCAD</a></p>
+<p><b>Embedded and electrical</b>STM32/ESP32 (C++), ODrive BLDC, UART/I2C/BLE, PCB design (EasyEDA)</p>
+<p><b>Robotics and software</b>ROS2, MoveIt2, Gazebo, MuJoCo, Unity, URDF/MJCF, Python, MATLAB, OpenCV, Git</p>
+<p><b>Education</b>B.S. Mechatronics Engineering, Tecnológico de Monterrey, expected August 2027. GPA 94/100</p></div></section>
+<footer class="band end" id="contact" data-c="night"><h2>Contact<i>*</i></h2><a class="mail" href="mailto:A01611412@tec.mx">A01611412@tec.mx</a>
+<div class="row"><button class="btn" id="copy" type="button">Copy email</button><a class="btn" href="https://www.linkedin.com/in/justino-rodr%C3%ADguez-ch%C3%A1vez">LinkedIn</a><a class="btn" href="https://github.com/JustinRdz23">GitHub</a><a class="btn" href="https://grabcad.com/justino.rodriguez.chavez-1">GrabCAD</a></div><p class="cap">Monterrey, Mexico</p></footer>
+<dialog id="box" aria-label="Enlarged media"><div></div><button class="btn" type="button">Close</button></dialog>
+
+<script src="content.js"></script>
+<script>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const shot=([f,x,y,w,h,alt,c=''],R)=>{const [x0,y0,x1,y1]=R,v=f.startsWith('v:'),W=x1-x0,H=y1-y0;return `<button class="shot ${c}" type="button" ${v?`data-v="${f.slice(2)}"`:`data-i="${f}"`} aria-label="Enlarge ${v?'video':'image'}: ${alt}" style="left:${(x-x0)/W*100}%;top:${(y-y0)/H*100}%;width:${w/W*100}%;height:${h/H*100}%"></button>`};
+const stage=k=>`<div class="stage" data-s="${k}"></div>`;
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),K={'text-left':'r','text-right':'l','narrow-text':'t',wide:'h',salvator:'s'};
+const info=p=>`<details class="more"><summary>See more info</summary><p><b>Keywords:</b> ${esc(p.keywords)}</p>${p.details.map(([t,l])=>`<h4>${esc(t)}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</details>`;
+const bars=c=>c?`<div class="cmp">${c.map(([n,a,b])=>`<div><b>${esc(n)}</b><span style="width:100%">${a} before</span><span class="new" style="width:${Math.max(b/a*100,22)}%">${b} after</span></div>`).join('')}</div>`:'';
+$('#work').innerHTML=PROJECTS.map(p=>{const k=K[p.layout]||'r',s=k=='s';return `<section class="band" id="${p.id}" data-c="${p.color}"><article class="p ${k}"><div class="txt"><h3>${esc(p.title)}<i>*</i></h3>${s?'<div>':''}<p class="role">${esc(p.role)}</p><p>${esc(p.objective)}</p>${bars(p.compare)}${p.video?`<p><a class="btn" href="${esc(p.video)}">${esc(p.videoText)}</a></p>`:''}<div${k=='h'?' style="grid-column:1/-1"':''}>${info(p)}${p.link?`<p><a href="${esc(p.link)}">${esc(p.link.replace('https://',''))}</a></p>`:''}</div>${s?'</div>':''}</div>${stage(p.media)}${s?'<button class="shot" type="button" data-i="28" aria-label="Enlarge image: full Salvator render"></button>':''}</article>${p.moreMedia?`<div class="wide">${stage(p.moreMedia)}</div>`:''}${p.caption?`<p class="cap">${esc(p.caption)}</p>`:''}</section>`}).join('');
+$$('.stage').forEach(e=>{const [R,a]=MEDIA[e.dataset.s];e.style.aspectRatio=((R[2]-R[0])*16)/((R[3]-R[1])*9);e.innerHTML=a.map(x=>shot(x,R)).join('')});
+$$('.shot').forEach(b=>{const v=b.dataset.v,m=document.createElement(v?'video':'img');if(v){m.muted=m.loop=m.playsInline=true;m.preload='none';m.poster=`v/${v}.webp`;m.tabIndex=-1}else{m.src=`img/${b.dataset.i}.webp`;m.loading='lazy';m.alt='';if(b.dataset.p)m.style.objectPosition=b.dataset.p}b.append(m)});
+const vis=new IntersectionObserver(l=>l.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=`v/${v.parentNode.dataset.v}.mp4`;if(!calm)v.play().catch(()=>{})}else v.pause()}),{threshold:.15});$$('.shot video').forEach(v=>vis.observe(v));
+// One solid palette colour at a time
+const tone=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting)document.body.style.setProperty('--bg',`var(--${e.target.dataset.c})`)}),{rootMargin:'-50% 0px -50% 0px'});$$('[data-c]').forEach(e=>tone.observe(e));
+// Enlarged view
+const box=$('#box'),hold=$('#box>div');
+document.addEventListener('click',e=>{const b=e.target.closest('.shot');if(!b)return;const v=b.dataset.v,m=document.createElement(v?'video':'img');m.src=v?`v/${v}.mp4`:`img/${b.dataset.i}.webp`;if(v){m.controls=m.playsInline=true;m.poster=`v/${v}.webp`}else m.alt=b.getAttribute('aria-label').replace(/^.*?: /,'');hold.replaceChildren(m);box.showModal();if(v)m.play().catch(()=>{})});
+$('#box>.btn').onclick=()=>box.close();box.onclick=e=>{if(e.target==box)box.close()};box.onclose=()=>hold.replaceChildren();
+const c=$('#copy');c.onclick=async()=>{try{await navigator.clipboard.writeText('A01611412@tec.mx');c.textContent='Copied'}catch{c.textContent='Select the address above'}setTimeout(()=>c.textContent='Copy email',2000)};
+
+// Conway's Game of Life. Gliders travel diagonally by themselves; each live cell is a firefly.
+// One house rule: a cell that has not changed for 40 generations goes to sleep, so the sky stays sparse.
+const cv=$('#life'),x=cv.getContext('2d'),Z=15,M=6,STEP=230;let C,R,live,age,glow,run=!calm,last=0,acc=0,dpr=1,next=6;
+const spr=document.createElement('canvas');spr.width=spr.height=64;{const s=spr.getContext('2d'),g=s.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,252,214,1)');g.addColorStop(.1,'rgba(240,240,160,.95)');g.addColorStop(.24,'rgba(206,214,120,.34)');g.addColorStop(1,'rgba(160,175,90,0)');s.fillStyle=g;s.fillRect(0,0,64,64)}
+const at=(i,j)=>j*C+i,G=[[[1,0],[2,1],[0,2],[1,2],[2,2]],[[0,0],[2,0],[1,1],[2,1],[1,2]]];
+function put(i,j,left){for(const [a,b] of G[Math.random()*2|0]){const p=i+(left?2-a:a),q=j+b;if(p>=0&&q>=0&&p<C&&q<R){live[at(p,q)]=1;age[at(p,q)]=0}}}
+function size(){const w=innerWidth,h=innerHeight,c=Math.ceil(w/Z)+2*M,r=Math.ceil(h/Z)+2*M;dpr=Math.min(devicePixelRatio||1,2);if(cv.width!=w*dpr|0||cv.height!=h*dpr|0){cv.width=w*dpr;cv.height=h*dpr}
+ if(c==C&&r==R)return;const o=live,oc=C,or=R;C=c;R=r;live=new Uint8Array(C*R);age=new Uint8Array(C*R);glow=new Float32Array(C*R);if(o){for(let j=0;j<Math.min(or,R);j++)for(let i=0;i<Math.min(oc,C);i++)live[at(i,j)]=o[j*oc+i]}else{const n=Math.max(4,Math.round(C*R/900));for(let k=0;k<n;k++)put(M+Math.random()*(C-2*M)|0,M+Math.random()*(R-2*M)|0,Math.random()<.2)}}
+function gen(){const n=new Uint8Array(C*R);let t=0;for(let j=1;j<R-1;j++)for(let i=1;i<C-1;i++){const k=at(i,j),s=live[k-C-1]+live[k-C]+live[k-C+1]+live[k-1]+live[k+1]+live[k+C-1]+live[k+C]+live[k+C+1];if(s==3||(live[k]&&s==2)){age[k]=live[k]?age[k]+1:0;if(age[k]<40){n[k]=1;t++}}else age[k]=0}live=n;
+ for(let j=0;j<R;j++)for(let i=0;i<C;i++)if((i<2||j<1||i>C-3||j>R-3)&&live[at(i,j)])for(let b=-4;b<5;b++)for(let a=-4;a<5;a++){const p=i+a,q=j+b;if(p>=0&&q>=0&&p<C&&q<R)live[at(p,q)]=0}
+ if(--next<=0){next=10+Math.random()*22|0;if(t<C*R*.009){const e=Math.random(),l=Math.random()<.2;if(e<.7)put(2+Math.random()*(C-6)|0,2,l);else put(l?C-6:2,2+Math.random()*R*.6|0,l)}}}
+function draw(){x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,innerWidth,innerHeight);for(let k=0;k<glow.length;k++){const g=glow[k];if(g<.02)continue;const i=k%C,j=k/C|0,s=30;x.globalAlpha=g*.85;x.drawImage(spr,(i-M+.5)*Z-s/2,(j-M+.5)*Z-s/2,s,s)}}
+function tick(t){const d=Math.min(t-last,80);last=t;if(run){acc+=d;while(acc>STEP){acc-=STEP;gen()}}const f=1-Math.exp(-d/150);for(let k=0;k<glow.length;k++)glow[k]+=(live[k]-glow[k])*f;draw();requestAnimationFrame(tick)}
+size();addEventListener('resize',size);requestAnimationFrame(tick);
+document.addEventListener('click',e=>{if(e.target.closest('a,button,summary,dialog,video')||getSelection()?.toString())return;put(Math.floor(e.clientX/Z)+M-1,Math.floor(e.clientY/Z)+M-1,e.clientX>innerWidth*.6)});
+const pb=$('#pause'),lab=()=>pb.textContent=run?'Pause':'Play';lab();pb.onclick=()=>{run=!run;lab()};
+}</script></body></html>
